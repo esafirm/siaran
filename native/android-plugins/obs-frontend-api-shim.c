@@ -34,7 +34,7 @@ EXPORT void obs_frontend_remove_event_callback(obs_frontend_event_cb callback, v
     }
 }
 
-EXPORT void panggung_frontend_dispatch_event(int event) {
+EXPORT void siaran_frontend_dispatch_event(int event) {
     for (int i = 0; i < g_cb_count; i++) {
         if (g_cbs[i].cb) g_cbs[i].cb(event, g_cbs[i].data);
     }
@@ -68,10 +68,10 @@ EXPORT obs_source_t *obs_frontend_get_current_transition(void) {
 }
 
 EXPORT bool obs_frontend_preview_program_mode_active(void) { return false; }
-EXPORT void obs_frontend_recording_start(void) { panggung_frontend_dispatch_event(6); }
-EXPORT void obs_frontend_recording_stop(void) { panggung_frontend_dispatch_event(7); }
-EXPORT void obs_frontend_streaming_start(void) { panggung_frontend_dispatch_event(0); }
-EXPORT void obs_frontend_streaming_stop(void) { panggung_frontend_dispatch_event(2); }
-EXPORT void obs_frontend_replay_buffer_start(void) { panggung_frontend_dispatch_event(22); }
-EXPORT void obs_frontend_replay_buffer_save(void) { panggung_frontend_dispatch_event(27); }
-EXPORT void obs_frontend_replay_buffer_stop(void) { panggung_frontend_dispatch_event(24); }
+EXPORT void obs_frontend_recording_start(void) { siaran_frontend_dispatch_event(6); }
+EXPORT void obs_frontend_recording_stop(void) { siaran_frontend_dispatch_event(7); }
+EXPORT void obs_frontend_streaming_start(void) { siaran_frontend_dispatch_event(0); }
+EXPORT void obs_frontend_streaming_stop(void) { siaran_frontend_dispatch_event(2); }
+EXPORT void obs_frontend_replay_buffer_start(void) { siaran_frontend_dispatch_event(22); }
+EXPORT void obs_frontend_replay_buffer_save(void) { siaran_frontend_dispatch_event(27); }
+EXPORT void obs_frontend_replay_buffer_stop(void) { siaran_frontend_dispatch_event(24); }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Panggung Studio v0.1.0 — Full 7-Stage All-Features Stress Test on Real Hardware (SM-S721B).
+Siaran v0.1.0 — Full 7-Stage All-Features Stress Test on Real Hardware (SM-S721B).
 Tests:
   1. Rapid Camera Back <-> Front UI Tap Thrash (6 consecutive switches)
   2. 1080p60 Heavy Multi-Source (8 sources) + Multi-Filter (5 GPU/DSP filters) Stack
@@ -25,7 +25,7 @@ import websockets
 from tests.ui_tap_e2e_test import adb, tap_text, check_no_neon_green_line, screencap
 
 WS_URL = "ws://127.0.0.1:4455"
-AUTH_TOKEN = os.environ.get("PANGGUNG_TOKEN", "")
+AUTH_TOKEN = os.environ.get("SIARAN_TOKEN", "")
 
 
 def compute_obs_ws_auth(password: str, salt: str, challenge: str) -> str:
@@ -42,7 +42,7 @@ def record(name, ok, detail=""):
 
 
 def get_rss_mb():
-    out = adb("shell", "dumpsys meminfo io.panggung.obs | grep 'TOTAL PSS:'").stdout
+    out = adb("shell", "dumpsys meminfo nolambda.stream.siaran | grep 'TOTAL PSS:'").stdout
     m = re.search(r"TOTAL PSS:\s+(\d+)", out)
     return round(int(m.group(1)) / 1024.0, 1) if m else 0.0
 
@@ -72,13 +72,13 @@ async def ws_req(ws, rtype, rdata=None):
 
 
 async def run_stress():
-    print("=== PANGGUNG STUDIO v0.2.0 — 7-STAGE ALL-FEATURES STRESS TEST ===", flush=True)
+    print("=== SIARAN STUDIO v0.2.0 — 7-STAGE ALL-FEATURES STRESS TEST ===", flush=True)
     adb("logcat", "-c")
-    adb("shell", "pm", "clear", "io.panggung.obs")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.CAMERA")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.RECORD_AUDIO")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.POST_NOTIFICATIONS")
-    adb("shell", "am", "start", "-n", "io.panggung.obs/.MainActivity")
+    adb("shell", "pm", "clear", "nolambda.stream.siaran")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.CAMERA")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.RECORD_AUDIO")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.POST_NOTIFICATIONS")
+    adb("shell", "am", "start", "-n", "nolambda.stream.siaran/.MainActivity")
     await asyncio.sleep(4.0)
     adb("forward", "tcp:4455", "tcp:4455")
     adb("forward", "tcp:8080", "tcp:8080")
@@ -128,7 +128,7 @@ async def run_stress():
         hello = json.loads(await ws.recv())
         a = hello["d"]["authentication"]
         if not AUTH_TOKEN:
-            raise RuntimeError("Set PANGGUNG_TOKEN=<16-char session token from Remote Control dialog>")
+            raise RuntimeError("Set SIARAN_TOKEN=<16-char session token from Remote Control dialog>")
         auth = compute_obs_ws_auth(AUTH_TOKEN, a["salt"], a["challenge"])
         await ws.send(json.dumps({"op": 1, "d": {"rpcVersion": 1, "authentication": auth}}))
         ident = json.loads(await ws.recv())
@@ -140,10 +140,10 @@ async def run_stress():
             "colorFormat": 2, "colorSpace": 2, "colorRange": 1, "scaleType": 4,
         })
         extra_sources = [
-            ("panggung_gradient_source", "Stress Gradient", {}),
-            ("panggung_waveform_source", "Stress Waveform", {}),
-            ("panggung_device_stats", "Stress Stats", {}),
-            ("panggung_text_android", "Stress RichText", {}),
+            ("siaran_gradient_source", "Stress Gradient", {}),
+            ("siaran_waveform_source", "Stress Waveform", {}),
+            ("siaran_device_stats", "Stress Stats", {}),
+            ("siaran_text_android", "Stress RichText", {}),
             ("color_source", "Stress Color", {"color": 4278255360, "width": 320, "height": 180}),
             ("text_ft2_source_v2", "Stress FT2", {"text": "STRESS 1080p60"}),
         ]
@@ -156,12 +156,12 @@ async def run_stress():
         for fid, fname in [
             ("chroma_key_filter_v2", "StChroma"),
             ("color_filter_v2", "StColor"),
-            ("panggung_composite_blur", "StBlur"),
-            ("panggung_stroke_glow_shadow", "StGlow"),
+            ("siaran_composite_blur", "StBlur"),
+            ("siaran_stroke_glow_shadow", "StGlow"),
         ]:
             ok, _, _ = await ws_req(ws, "CreateSourceFilter", {"sourceName": "Background", "filterKind": fid, "filterName": fname, "filterSettings": {}})
             flt_ok = flt_ok and ok
-        ok_dsp, _, _ = await ws_req(ws, "CreateSourceFilter", {"sourceName": "Microphone", "filterKind": "panggung_dsp_pack", "filterName": "StDSP", "filterSettings": {}})
+        ok_dsp, _, _ = await ws_req(ws, "CreateSourceFilter", {"sourceName": "Microphone", "filterKind": "siaran_dsp_pack", "filterName": "StDSP", "filterSettings": {}})
         flt_ok = flt_ok and ok_dsp
         await asyncio.sleep(1.5)
         _, _, st2 = await ws_req(ws, "GetStats")
@@ -291,7 +291,7 @@ async def run_stress():
         await asyncio.sleep(1.2)
     adb("shell", "settings", "put", "system", "accelerometer_rotation", "1")
     lc_final = adb("logcat", "-d").stdout
-    has_fatal = any(k in lc_final for k in ["FATAL EXCEPTION", "Fatal signal 11", "Fatal signal 6", "ANR in io.panggung.obs"])
+    has_fatal = any(k in lc_final for k in ["FATAL EXCEPTION", "Fatal signal 11", "Fatal signal 6", "ANR in nolambda.stream.siaran"])
     record("Stage 7: Orientation Torture (Portrait<->Landscape) + Zero Crash/ANR", not has_fatal)
 
     passed = sum(1 for _, ok, _ in results if ok)

@@ -88,7 +88,7 @@ echo "=== Building libobs + core modules ==="
 "$CMAKE_BIN" --build "$OBS_BUILD" --target libobs libobs-gles obs-android-plugins image-source obs-filters obs-transitions obs-outputs obs-ffmpeg rtmp-services text-freetype2 obs-x264 -j "$JOBS"
 "$CMAKE_BIN" --install "$OBS_BUILD"
 
-echo "=== Building Panggung 3rd-party plugin pack & frontend API shim ==="
+echo "=== Building Siaran 3rd-party plugin pack & frontend API shim ==="
 JNI_OUT="$ROOT_DIR/app/src/main/jniLibs/$ABI"
 ASSETS_OBS="$ROOT_DIR/app/src/main/assets/obs"
 mkdir -p "$JNI_OUT" "$ASSETS_OBS"
@@ -102,10 +102,10 @@ mkdir -p "$JNI_OUT" "$ASSETS_OBS"
 
 "$CC" -shared -fPIC -O2 -Wl,-z,max-page-size=16384 \
     -I"$OBS_INSTALL/include" -I"$OBS_SRC/libobs" -I"$OBS_BUILD/config" -I"$DEPS_PREFIX/include" \
-    "$ROOT_DIR/native/android-plugins/panggung-3p-pack.c" \
+    "$ROOT_DIR/native/android-plugins/siaran-3p-pack.c" \
     -L"$OBS_INSTALL/lib" -L"$DEPS_PREFIX/lib" -lobs -lavformat -lavcodec -lavutil -llog -lm \
-    -Wl,-soname,libobs-mod-panggung-3p-pack.so \
-    -o "$JNI_OUT/libobs-mod-panggung-3p-pack.so"
+    -Wl,-soname,libobs-mod-siaran-3p-pack.so \
+    -o "$JNI_OUT/libobs-mod-siaran-3p-pack.so"
 
 echo "=== Packaging shared libraries into app/src/main/jniLibs/$ABI ==="
 cp -f "$DEPS_PREFIX/lib/"lib{avcodec,avfilter,avformat,avutil,swresample,swscale}.so "$JNI_OUT/"

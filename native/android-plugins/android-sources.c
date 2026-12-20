@@ -1,5 +1,5 @@
 /******************************************************************************
-    Copyright (C) 2026 Panggung / OBS-Mobile Contributors
+    Copyright (C) 2026 Siaran / OBS-Mobile Contributors
     GPL-2.0-or-later
 ******************************************************************************/
 
@@ -197,7 +197,7 @@ static struct obs_source_info android_audio_out_info = {
 
 /* ---- Exported push APIs for Rust / JNI ---- */
 
-EXPORT void panggung_push_camera_i420(const uint8_t *y, const uint8_t *u, const uint8_t *v,
+EXPORT void siaran_push_camera_i420(const uint8_t *y, const uint8_t *u, const uint8_t *v,
 				      uint32_t y_stride, uint32_t u_stride, uint32_t v_stride,
 				      uint32_t width, uint32_t height, uint64_t timestamp_ns)
 {
@@ -226,7 +226,7 @@ EXPORT void panggung_push_camera_i420(const uint8_t *y, const uint8_t *u, const 
 	pthread_mutex_unlock(&g_camera.lock);
 }
 
-EXPORT void panggung_push_screen_rgba(const uint8_t *rgba, uint32_t stride,
+EXPORT void siaran_push_screen_rgba(const uint8_t *rgba, uint32_t stride,
 				      uint32_t width, uint32_t height, uint64_t timestamp_ns)
 {
 	UNUSED_PARAMETER(timestamp_ns);
@@ -244,7 +244,7 @@ EXPORT void panggung_push_screen_rgba(const uint8_t *rgba, uint32_t stride,
 	pthread_mutex_unlock(&g_screen.lock);
 }
 
-EXPORT void panggung_push_webview_rgba(const uint8_t *rgba, uint32_t stride,
+EXPORT void siaran_push_webview_rgba(const uint8_t *rgba, uint32_t stride,
 				       uint32_t width, uint32_t height)
 {
 	pthread_mutex_lock(&g_webview.lock);
@@ -261,7 +261,7 @@ EXPORT void panggung_push_webview_rgba(const uint8_t *rgba, uint32_t stride,
 	pthread_mutex_unlock(&g_webview.lock);
 }
 
-EXPORT bool panggung_push_source_rgba(const char *source_name, const uint8_t *rgba, uint32_t stride, uint32_t width, uint32_t height)
+EXPORT bool siaran_push_source_rgba(const char *source_name, const uint8_t *rgba, uint32_t stride, uint32_t width, uint32_t height)
 {
 	if (!source_name || !rgba || width == 0 || height == 0) return false;
 	obs_source_t *src = obs_get_source_by_name(source_name);
@@ -295,14 +295,14 @@ static void push_audio_slot(struct android_source_slot *slot, const uint8_t *pcm
 	pthread_mutex_unlock(&slot->lock);
 }
 
-EXPORT void panggung_push_audio_input_s16(const uint8_t *pcm, uint32_t frames,
+EXPORT void siaran_push_audio_input_s16(const uint8_t *pcm, uint32_t frames,
 					  uint32_t sample_rate, uint32_t channels, uint64_t timestamp_ns)
 {
 	UNUSED_PARAMETER(timestamp_ns);
 	push_audio_slot(&g_audio_in, pcm, frames, sample_rate, channels);
 }
 
-EXPORT void panggung_push_audio_output_s16(const uint8_t *pcm, uint32_t frames,
+EXPORT void siaran_push_audio_output_s16(const uint8_t *pcm, uint32_t frames,
 					   uint32_t sample_rate, uint32_t channels, uint64_t timestamp_ns)
 {
 	UNUSED_PARAMETER(timestamp_ns);
@@ -333,7 +333,7 @@ static void append_json_escaped(struct dstr *out, const char *s)
 	dstr_cat_ch(out, '"');
 }
 
-EXPORT char *panggung_serialize_source_properties(const char *source_name)
+EXPORT char *siaran_serialize_source_properties(const char *source_name)
 {
 	obs_source_t *src = obs_get_source_by_name(source_name);
 	if (!src)
@@ -405,7 +405,7 @@ EXPORT char *panggung_serialize_source_properties(const char *source_name)
 	return out.array;
 }
 
-EXPORT void panggung_free_string(char *s)
+EXPORT void siaran_free_string(char *s)
 {
 	bfree(s);
 }
@@ -430,7 +430,7 @@ static void enum_filter_cb(obs_source_t *parent, obs_source_t *filter, void *par
 	dstr_catf(&ctx->out, ",\"enabled\":%s}", obs_source_enabled(filter) ? "true" : "false");
 }
 
-EXPORT char *panggung_list_source_filters_json(const char *source_name)
+EXPORT char *siaran_list_source_filters_json(const char *source_name)
 {
 	obs_source_t *src = obs_get_source_by_name(source_name);
 	if (!src)
@@ -443,15 +443,15 @@ EXPORT char *panggung_list_source_filters_json(const char *source_name)
 	return ctx.out.array;
 }
 
-extern void panggung_register_mediacodec_encoders(void);
+extern void siaran_register_mediacodec_encoders(void);
 
-EXPORT void panggung_register_android_plugins(void)
+EXPORT void siaran_register_android_plugins(void)
 {
 	obs_register_source(&android_camera_info);
 	obs_register_source(&android_screen_info);
 	obs_register_source(&android_webview_info);
 	obs_register_source(&android_audio_in_info);
 	obs_register_source(&android_audio_out_info);
-	panggung_register_mediacodec_encoders();
+	siaran_register_mediacodec_encoders();
 	blog(LOG_INFO, "[android-plugins] Registered android_camera, android_screen, android_webview, android_audio_input, android_audio_output, mediacodec_h264/hevc");
 }

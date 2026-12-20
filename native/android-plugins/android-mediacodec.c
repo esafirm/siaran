@@ -1,5 +1,5 @@
 /******************************************************************************
-    Copyright (C) 2026 Panggung / OBS-Mobile Contributors
+    Copyright (C) 2026 Siaran / OBS-Mobile Contributors
     GPL-2.0-or-later
 ******************************************************************************/
 
@@ -367,7 +367,7 @@ static struct obs_encoder_info mc_vp9_info = {
 	.caps = OBS_ENCODER_CAP_DYN_BITRATE,
 };
 
-void panggung_register_mediacodec_encoders(void)
+void siaran_register_mediacodec_encoders(void)
 {
 	obs_register_encoder(&mc_h264_info);
 	obs_register_encoder(&mc_hevc_info);

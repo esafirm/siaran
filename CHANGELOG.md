@@ -1,13 +1,13 @@
 # Changelog / Catatan Rilis
 
-All notable changes to **Panggung Studio** (`io.panggung.obs`) are documented here.
+All notable changes to **Siaran** (`nolambda.stream.siaran`) are documented here.
 Format follows [Semantic Versioning](https://semver.org/) (`vMAJOR.MINOR.PATCH`).
 
 ---
 
 ## [v0.1.0] — Initial Standalone Release
 
-Standalone live streaming & recording studio for Android 10+ · `arm64-v8a` · `io.panggung.obs`
+Standalone live streaming & recording studio for Android 10+ · `arm64-v8a` · `nolambda.stream.siaran`
 
 ### What's New (English)
 

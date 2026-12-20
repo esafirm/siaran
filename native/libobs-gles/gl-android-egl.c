@@ -1,5 +1,5 @@
 /******************************************************************************
-    Copyright (C) 2026 Panggung / OBS-Mobile Contributors
+    Copyright (C) 2026 Siaran / OBS-Mobile Contributors
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -371,19 +371,19 @@ gs_texture_t *device_texture_create_from_pixmap(gs_device_t *device, uint32_t wi
 }
 
 /* Zero-Copy AHardwareBuffer -> EGLImageKHR -> GL_TEXTURE_EXTERNAL_OES (T-C01) */
-bool panggung_egl_has_zero_copy_ahb(void)
+bool siaran_egl_has_zero_copy_ahb(void)
 {
 	gl_android_load_egl_exts();
 	return p_eglGetNativeClientBufferANDROID && p_eglCreateImageKHR &&
 	       p_eglDestroyImageKHR && p_glEGLImageTargetTexture2DOES;
 }
 
-bool panggung_egl_bind_ahardwarebuffer(gs_device_t *device, AHardwareBuffer *ahb,
+bool siaran_egl_bind_ahardwarebuffer(gs_device_t *device, AHardwareBuffer *ahb,
 				       GLuint tex_id, EGLImageKHR *out_image)
 {
 	if (!device || !device->plat || !ahb || !out_image)
 		return false;
-	if (!panggung_egl_has_zero_copy_ahb())
+	if (!siaran_egl_has_zero_copy_ahb())
 		return false;
 	EGLClientBuffer client_buf = p_eglGetNativeClientBufferANDROID(ahb);
 	if (!client_buf)
@@ -403,7 +403,7 @@ bool panggung_egl_bind_ahardwarebuffer(gs_device_t *device, AHardwareBuffer *ahb
 	return glGetError() == GL_NO_ERROR;
 }
 
-void panggung_egl_release_ahardwarebuffer_image(gs_device_t *device, EGLImageKHR image)
+void siaran_egl_release_ahardwarebuffer_image(gs_device_t *device, EGLImageKHR image)
 {
 	if (device && device->plat && image != EGL_NO_IMAGE_KHR && p_eglDestroyImageKHR) {
 		p_eglDestroyImageKHR(device->plat->display, image);

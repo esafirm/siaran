@@ -433,8 +433,8 @@ unsafe extern "C" {
 
 #[link(name = "obs-android-plugins")]
 unsafe extern "C" {
-    pub fn panggung_register_android_plugins();
-    pub fn panggung_push_camera_i420(
+    pub fn siaran_register_android_plugins();
+    pub fn siaran_push_camera_i420(
         y: *const u8,
         u: *const u8,
         v: *const u8,
@@ -445,37 +445,37 @@ unsafe extern "C" {
         height: u32,
         timestamp_ns: u64,
     );
-    pub fn panggung_push_screen_rgba(
+    pub fn siaran_push_screen_rgba(
         rgba: *const u8,
         stride: u32,
         width: u32,
         height: u32,
         timestamp_ns: u64,
     );
-    pub fn panggung_push_webview_rgba(
+    pub fn siaran_push_webview_rgba(
         rgba: *const u8,
         stride: u32,
         width: u32,
         height: u32,
     );
-    pub fn panggung_push_source_rgba(
+    pub fn siaran_push_source_rgba(
         source_name: *const c_char,
         rgba: *const u8,
         stride: u32,
         width: u32,
         height: u32,
     ) -> bool;
-    pub fn panggung_serialize_source_properties(source_name: *const c_char) -> *mut c_char;
-    pub fn panggung_list_source_filters_json(source_name: *const c_char) -> *mut c_char;
-    pub fn panggung_free_string(s: *mut c_char);
-    pub fn panggung_push_audio_input_s16(
+    pub fn siaran_serialize_source_properties(source_name: *const c_char) -> *mut c_char;
+    pub fn siaran_list_source_filters_json(source_name: *const c_char) -> *mut c_char;
+    pub fn siaran_free_string(s: *mut c_char);
+    pub fn siaran_push_audio_input_s16(
         pcm: *const u8,
         frames: u32,
         sample_rate: u32,
         channels: u32,
         timestamp_ns: u64,
     );
-    pub fn panggung_push_audio_output_s16(
+    pub fn siaran_push_audio_output_s16(
         pcm: *const u8,
         frames: u32,
         sample_rate: u32,

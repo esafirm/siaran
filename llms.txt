@@ -1,10 +1,10 @@
-# Panggung Studio
+# Siaran
 
-> Standalone open-source live streaming and screen recording studio for Android (`arm64-v8a`, Android 10–17), powered by cross-compiled `libobs 33.0.3`, custom OpenGL ES 3.2 zero-copy compositor (`libobs-gles`), FFmpeg 8.1.3, Rust (`panggung-core`), and Jetpack Compose. No PC required.
+> Standalone open-source live streaming and screen recording studio for Android (`arm64-v8a`, Android 10–17), powered by cross-compiled `libobs 33.0.3`, custom OpenGL ES 3.2 zero-copy compositor (`libobs-gles`), FFmpeg 8.1.3, Rust (`siaran-core`), and Jetpack Compose. No PC required.
 
 ## Core Facts
-- **Repository**: `https://github.com/a-clowndev/panggung-studio`
-- **Application ID**: `io.panggung.obs`
+- **Repository**: `https://github.com/esafirm/siaran`
+- **Application ID**: `nolambda.stream.siaran`
 - **Current Version**: `v0.1.0`
 - **License**: `GPL-2.0-or-later`
 - **Platform**: Android 10+ (API 29+, Target SDK 35, hardware-verified on Android 17 / `SM-S721B` Galaxy S24 FE)
@@ -21,5 +21,5 @@
 ## Documentation
 - [README (English)](README.md): Overview, features, quick start, verified benchmarks, and FAQ.
 - [README (Bahasa Indonesia)](README_ID.md): Dokumentasi lengkap Bahasa Indonesia.
-- [Build & Test Guide](BUILDING.md): Cross-compiling native deps, `libobs`, Rust `panggung-core`, Gradle APK, and E2E tests.
+- [Build & Test Guide](BUILDING.md): Cross-compiling native deps, `libobs`, Rust `siaran-core`, Gradle APK, and E2E tests.
 - [Changelog](CHANGELOG.md): Release notes and version history.

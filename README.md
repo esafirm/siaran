@@ -1,10 +1,10 @@
 <div align="center">
 
   <p align="center">
-    <img src="assets/logo.png" width="76" height="76" alt="Panggung Studio Logo" />
+    <img src="assets/logo.png" width="76" height="76" alt="Siaran Logo" />
   </p>
 
-  <h1>Panggung Studio</h1>
+  <h1>Siaran</h1>
 
   <p>
     <b>Standalone Live Streaming &amp; Recording Studio for Android</b><br />
@@ -24,7 +24,7 @@
     <a href="README.md"><b>English</b></a> &nbsp;•&nbsp;
     <a href="README_ID.md"><b>Bahasa Indonesia</b></a> &nbsp;•&nbsp;
     <a href="#user-guide"><b>Guide</b></a> &nbsp;•&nbsp;
-    <a href="https://github.com/a-clowndev/panggung-studio/releases"><b>Download APK</b></a> &nbsp;•&nbsp;
+    <a href="https://github.com/esafirm/siaran/releases"><b>Download APK</b></a> &nbsp;•&nbsp;
     <a href="CHANGELOG.md"><b>Changelog</b></a> &nbsp;•&nbsp;
     <a href="BUILDING.md"><b>Build Guide</b></a>
   </p>
@@ -33,7 +33,7 @@
 
 ---
 
-**Panggung Studio** (`io.panggung.obs`) is a 100% standalone mobile broadcast studio for Android powered by cross-compiled **libobs 33.0.3**, a custom **OpenGL ES 3.2 (`libobs-gles`)** compositor, **FFmpeg 8.1.3** + **libsrt v1.5.4**, a **Rust (`panggung-core`)** native engine + TLS 1.3 `obs-websocket v5` server, and an adaptive **Jetpack Compose** studio interface for Phone Portrait, Compact 3-Column Landscape, and Tablet / Samsung DeX.
+**Siaran** (`nolambda.stream.siaran`) is a 100% standalone mobile broadcast studio for Android powered by cross-compiled **libobs 33.0.3**, a custom **OpenGL ES 3.2 (`libobs-gles`)** compositor, **FFmpeg 8.1.3** + **libsrt v1.5.4**, a **Rust (`siaran-core`)** native engine + TLS 1.3 `obs-websocket v5` server, and an adaptive **Jetpack Compose** studio interface for Phone Portrait, Compact 3-Column Landscape, and Tablet / Samsung DeX.
 
 It brings full scene compositing, multi-source capture, **RTMP / RTMPS / encrypted SRT / UDP MPEG-TS** live streaming, **TikTok Vertical 9:16** & **16:9 Landscape** broadcast, local **Hybrid MP4** recording, **10-bit HDR PQ/HLG**, and an **In-Game Floating Studio Hub** directly to Android — **zero PC required**.
 
@@ -43,13 +43,13 @@ It brings full scene compositing, multi-source capture, **RTMP / RTMPS / encrypt
 
 <p><b>Landscape &amp; Tablet / Samsung DeX</b> — 3-Column Studio Workspace</p>
 
-<img src="assets/preview-landscape.png" alt="Panggung Studio Landscape and Tablet Workspace" width="94%" />
+<img src="assets/preview-landscape.png" alt="Siaran Landscape and Tablet Workspace" width="94%" />
 
 <br /><br />
 
 <p><b>Phone Portrait &amp; TikTok 9:16 Live</b> — Studio UI + In-Game Floating Hub</p>
 
-<img src="assets/social-preview.png" alt="Panggung Studio Phone Portrait and Live 9:16 Preview" width="94%" />
+<img src="assets/social-preview.png" alt="Siaran Phone Portrait and Live 9:16 Preview" width="94%" />
 
 </div>
 
@@ -62,7 +62,7 @@ It brings full scene compositing, multi-source capture, **RTMP / RTMPS / encrypt
 | Capability | Details |
 | --- | --- |
 | **MediaCodec Hardware Encoding** | H.264, HEVC (including Main10 10-bit HDR), AV1, and VP9 with Session Generation IDs, safe recreate-per-attempt fallback, and separated live bitrate adjustment (`obs_encoder_update`) for streaming vs. local recording. |
-| **First-Class SRT & UDP MPEG-TS (`panggung_srt_output`)** | In-process hardware-encoded SRT/MPEG-TS using OBS's real MediaCodec H.264/HEVC + AAC encoders, dedicated I/O writer thread, bounded 128-packet FIFO with GOP-aware dropping, live ABR & congestion stats, AES passphrase encryption (redacted from logs), and strict codec gate (blocks unsupported AV1/VP9). |
+| **First-Class SRT & UDP MPEG-TS (`siaran_srt_output`)** | In-process hardware-encoded SRT/MPEG-TS using OBS's real MediaCodec H.264/HEVC + AAC encoders, dedicated I/O writer thread, bounded 128-packet FIFO with GOP-aware dropping, live ABR & congestion stats, AES passphrase encryption (redacted from logs), and strict codec gate (blocks unsupported AV1/VP9). |
 | **Android 14–17 RTMPS Root CA Verification** | Loads `/apex/com.android.conscrypt/cacerts` and `/system/etc/security/cacerts` so `rtmps://` streams (YouTube, Facebook, Twitch) verify TLS certificates natively. |
 | **GLES 3.2 Compositor** | Custom `libobs-gles` backend with `AHardwareBuffer` → `EGLImageKHR` + `EGLSyncKHR` + `samplerExternalOES` support. |
 | **10-bit HDR Pipeline** | Rec. 2100 PQ & HLG compositing with `P010` / `GL_R16F` / `GL_RG16F` / `GL_RGBA16F` render targets and `android_mediacodec_hevc_hdr` hardware encoding (`primaries=bt2020`, `trc=smpte2084`). |
@@ -174,20 +174,20 @@ This guide explains **every single area and button** on screen so you can start 
 | --- | --- |
 | **Canvas (`720p30`, `1080p30`, `1080p60`, `Vertical 720p`)** | Sets output resolution & aspect ratio. Use **`Vertical 720p`** (`720×1280`) for TikTok Live / Shorts / Reels. |
 | **Screen Orientation Lock** | Choose `Auto`, `Lock Portrait`, or `Lock Landscape`. |
-| **Floating Studio Hub Popup** | Automatically displays a draggable **`● LIVE` / `● HUB`** bubble over your game when you leave Panggung Studio. |
+| **Floating Studio Hub Popup** | Automatically displays a draggable **`● LIVE` / `● HUB`** bubble over your game when you leave Siaran. |
 | **Keep Screen On** | Prevents your phone display from sleeping during a broadcast. |
 | **All Settings (13 Pages)** | Full desktop-style OBS settings (General, Stream, Output, Audio, Video, Hotkeys, Advanced, etc.). |
 | **Multiview** | Displays all your scenes in a grid for quick 1-tap switching. |
 | **Save Col / Load Col** | Manually save or restore your Scene Collection (also auto-saved atomically on changes and exit). |
 
 #### In-Game Floating Studio Hub (When Playing Games)
-When you minimize Panggung Studio into a game, a small floating pill (**`● LIVE`** or **`● HUB`**) appears:
+When you minimize Siaran into a game, a small floating pill (**`● LIVE`** or **`● HUB`**) appears:
 * **`REC`** — Start/stop local recording without leaving the game.
 * **`MIC`** — Quick mute/unmute microphone.
 * **`CAM`** — Opens live camera PiP overlay controls: drag to move, drag corner **`◢`** or tap **`S`/`M`/`L`** to resize, **`FRONT`/`BACK`** to flip camera, **`↻ 90°`** to rotate, **`⇄ H` / `⇅ V`** to mirror, **`✓ DONE`** to lock.
 * **`LAYOUT`** — Cycles 1-tap TikTok/gaming layouts: **`SPLIT 2`** (Top Cam + Full-Width Game + Bottom Chat Safe Zone) → **`3-SLOT`** → **`GAME+PiP`** → **`FULL CAM`**.
 * **`SCENE`** — Switch scenes on the fly.
-* **`STUDIO`** — Return to Panggung Studio.
+* **`STUDIO`** — Return to Siaran.
 
 ---
 
@@ -234,12 +234,12 @@ When you minimize Panggung Studio into a game, a small floating pill (**`● LIV
 * **Permissions**: Camera, Microphone, MediaProjection (Screen Capture), Notifications, and `SYSTEM_ALERT_WINDOW` (for In-Game Floating Studio Hub).
 
 ```text
-panggung-studio/
+siaran/
 ├── app/                    # Android app (Jetpack Compose UI, Capture, Services, JNI bridge)
-├── crates/panggung-core/   # Rust native core (libobs FFI, JNI, TLS 1.3 obs-websocket v5 & Web Remote)
+├── crates/siaran-core/   # Rust native core (libobs FFI, JNI, TLS 1.3 obs-websocket v5 & Web Remote)
 ├── native/
 │   ├── libobs-gles/        # Custom OpenGL ES 3.2 graphics backend
-│   └── android-plugins/    # MediaCodec encoders, panggung_srt_output, Android sources & 3P shader pack
+│   └── android-plugins/    # MediaCodec encoders, siaran_srt_output, Android sources & 3P shader pack
 ├── plugin-sdk/             # Third-party Android OBS plugin SDK
 ├── tools/                  # Cross-compilation scripts (FFmpeg, x264, x265, libaom, libsrt, libobs)
 ├── tests/                  # Automated ADB + WebSocket E2E, chaos/security, UI tap, SSIM & soak suites
@@ -251,17 +251,17 @@ panggung-studio/
 
 ## Frequently Asked Questions (FAQ)
 
-### Is Panggung Studio a free open-source OBS alternative for Android?
-Yes. Panggung Studio is licensed under **GPL-2.0-or-later** and runs the real cross-compiled **libobs 33.0.3** engine natively on Android (`arm64-v8a`) — giving you scenes, multi-source compositing, hardware MediaCodec encoding, filters, and `obs-websocket v5` without a PC or subscription paywall.
+### Is Siaran a free open-source OBS alternative for Android?
+Yes. Siaran is licensed under **GPL-2.0-or-later** and runs the real cross-compiled **libobs 33.0.3** engine natively on Android (`arm64-v8a`) — giving you scenes, multi-source compositing, hardware MediaCodec encoding, filters, and `obs-websocket v5` without a PC or subscription paywall.
 
 ### Can I live stream mobile games in TikTok Vertical 9:16 with facecam?
 Yes. Switch the canvas to **`Vertical 720p`** (`720×1280`) or **`1080×1920`**, add **`+ Cam Front`** / **`+ Cam Back`** and **`+ Screen`**, tap **`GO LIVE`**, and use the in-game **Floating Studio Hub → `LAYOUT`** button to switch between **`SPLIT 2`** (Top Camera + Full-Width Game + Bottom TikTok Chat Safe Zone), **`3-SLOT`**, **`GAME+PiP`**, and **`FULL CAM`** with zero aspect-ratio distortion.
 
 ### Does the camera stay active when switching into a game on Android 14–17?
-Yes. Panggung Studio combines `CAMERA | MICROPHONE | MEDIA_PROJECTION` (`FGS=224`) in a single Foreground Service so Android 14–17 never disconnects your Front or Back camera when you switch into fullscreen games like Mobile Legends.
+Yes. Siaran combines `CAMERA | MICROPHONE | MEDIA_PROJECTION` (`FGS=224`) in a single Foreground Service so Android 14–17 never disconnects your Front or Back camera when you switch into fullscreen games like Mobile Legends.
 
 ### Which streaming protocols and encoders are supported?
-RTMP, RTMPS (with Android 14–17 Root CA verification), Multistream RTMP, encrypted SRT (`libsrt` via `panggung_srt_output`), UDP MPEG-TS, HLS, DASH, RTSP, and NDI® (BYOR). Video encoders include hardware **MediaCodec** (`H.264`, `HEVC`, `HEVC 10-bit HDR PQ/HLG`, `AV1`, `VP9`) and bundled software encoders (`x264`, `x265 3.6`, `libaom 3.10.0`).
+RTMP, RTMPS (with Android 14–17 Root CA verification), Multistream RTMP, encrypted SRT (`libsrt` via `siaran_srt_output`), UDP MPEG-TS, HLS, DASH, RTSP, and NDI® (BYOR). Video encoders include hardware **MediaCodec** (`H.264`, `HEVC`, `HEVC 10-bit HDR PQ/HLG`, `AV1`, `VP9`) and bundled software encoders (`x264`, `x265 3.6`, `libaom 3.10.0`).
 
 ## Documentation & License
 
@@ -271,3 +271,5 @@ RTMP, RTMPS (with Android 14–17 Root CA verification), Multistream RTMP, encry
 * [AI / LLM Project Index (`llms.txt`)](llms.txt)
 
 Licensed under **GPL-2.0-or-later** (aligned with upstream `libobs` / OBS Studio).
+
+Siaran is based on [Panggung Studio](https://github.com/a-clowndev/panggung-studio) by a-clowndev.

@@ -1,10 +1,10 @@
 <div align="center">
 
   <p align="center">
-    <img src="assets/logo.png" width="76" height="76" alt="Logo Panggung Studio" />
+    <img src="assets/logo.png" width="76" height="76" alt="Logo Siaran" />
   </p>
 
-  <h1>Panggung Studio</h1>
+  <h1>Siaran</h1>
 
   <p>
     <b>Studio Live Streaming &amp; Screen Recording Standalone untuk Android</b><br />
@@ -24,7 +24,7 @@
     <a href="README.md"><b>English</b></a> &nbsp;•&nbsp;
     <a href="README_ID.md"><b>Bahasa Indonesia</b></a> &nbsp;•&nbsp;
     <a href="#guide"><b>Guide</b></a> &nbsp;•&nbsp;
-    <a href="https://github.com/a-clowndev/panggung-studio/releases"><b>Download APK</b></a> &nbsp;•&nbsp;
+    <a href="https://github.com/esafirm/siaran/releases"><b>Download APK</b></a> &nbsp;•&nbsp;
     <a href="CHANGELOG.md"><b>Catatan Rilis</b></a> &nbsp;•&nbsp;
     <a href="BUILDING.md"><b>Panduan Build</b></a>
   </p>
@@ -33,7 +33,7 @@
 
 ---
 
-**Panggung Studio** (`io.panggung.obs`) adalah studio live streaming & rekaman layar Android **100% standalone (tanpa PC)** yang ditenagai **libobs 33.0.3**, compositor **OpenGL ES 3.2 (`libobs-gles`)**, **FFmpeg 8.1.3** + **libsrt v1.5.4**, core **Rust (`panggung-core`)** + server TLS 1.3 `obs-websocket v5`, serta tampilan **Jetpack Compose** adaptif untuk HP Portrait, Landscape 3-Kolom, dan Tablet / Samsung DeX.
+**Siaran** (`nolambda.stream.siaran`) adalah studio live streaming & rekaman layar Android **100% standalone (tanpa PC)** yang ditenagai **libobs 33.0.3**, compositor **OpenGL ES 3.2 (`libobs-gles`)**, **FFmpeg 8.1.3** + **libsrt v1.5.4**, core **Rust (`siaran-core`)** + server TLS 1.3 `obs-websocket v5`, serta tampilan **Jetpack Compose** adaptif untuk HP Portrait, Landscape 3-Kolom, dan Tablet / Samsung DeX.
 
 Mendukung multi-scene seperti OBS di PC, live **RTMP / RTMPS / SRT terenkripsi / UDP MPEG-TS**, **TikTok Vertikal 9:16** & **Landscape 16:9**, rekaman **Hybrid MP4** lokal, **10-bit HDR PQ/HLG**, serta **Floating Studio Hub** di atas game.
 
@@ -43,13 +43,13 @@ Mendukung multi-scene seperti OBS di PC, live **RTMP / RTMPS / SRT terenkripsi /
 
 <p><b>Landscape &amp; Tablet / Samsung DeX</b> — Workspace Studio 3-Kolom</p>
 
-<img src="assets/preview-landscape.png" alt="Panggung Studio Mode Landscape dan Tablet" width="94%" />
+<img src="assets/preview-landscape.png" alt="Siaran Mode Landscape dan Tablet" width="94%" />
 
 <br /><br />
 
 <p><b>HP Portrait &amp; Live TikTok 9:16</b> — Studio UI + Floating Hub In-Game</p>
 
-<img src="assets/social-preview.png" alt="Panggung Studio Mode Portrait dan Live 9:16" width="94%" />
+<img src="assets/social-preview.png" alt="Siaran Mode Portrait dan Live 9:16" width="94%" />
 
 </div>
 
@@ -62,7 +62,7 @@ Mendukung multi-scene seperti OBS di PC, live **RTMP / RTMPS / SRT terenkripsi /
 | Kemampuan | Detail |
 | --- | --- |
 | **MediaCodec Hardware Encoding** | Mendukung H.264, HEVC (termasuk Main10 10-bit HDR), AV1, dan VP9 dengan Session Generation ID, fallback aman per-percobaan, serta pengaturan bitrate live (`obs_encoder_update`) yang dipisahkan antara streaming dan rekaman lokal. |
-| **SRT & UDP MPEG-TS Native (`panggung_srt_output`)** | Streaming SRT/MPEG-TS langsung pakai encoder hardware MediaCodec H.264/HEVC + AAC, thread I/O khusus, antrean 128 paket dengan GOP-aware drop, ABR bitrate live & metrik congestion, enkripsi passphrase AES (aman tidak bocor di log), serta blokir otomatis codec AV1/VP9 yang tidak didukung MPEG-TS. |
+| **SRT & UDP MPEG-TS Native (`siaran_srt_output`)** | Streaming SRT/MPEG-TS langsung pakai encoder hardware MediaCodec H.264/HEVC + AAC, thread I/O khusus, antrean 128 paket dengan GOP-aware drop, ABR bitrate live & metrik congestion, enkripsi passphrase AES (aman tidak bocor di log), serta blokir otomatis codec AV1/VP9 yang tidak didukung MPEG-TS. |
 | **Verifikasi Sertifikat RTMPS (Android 14–17)** | Memuat Root CA dari `/apex/com.android.conscrypt/cacerts` & `/system/etc/security/cacerts` agar live `rtmps://` (YouTube, Facebook, Twitch) terverifikasi TLS secara native. |
 | **Compositor GLES 3.2** | Backend kustom `libobs-gles` dengan dukungan `AHardwareBuffer` → `EGLImageKHR` + `EGLSyncKHR` + `samplerExternalOES`. |
 | **Pipeline 10-bit HDR** | Komposisi Rec. 2100 PQ & HLG menggunakan `P010` / `GL_R16F` / `GL_RG16F` / `GL_RGBA16F` serta encoder hardware `android_mediacodec_hevc_hdr` (`primaries=bt2020`, `trc=smpte2084`). |
@@ -181,13 +181,13 @@ Panduan ini menjelaskan **setiap bagian layar dan fungsi setiap tombol** dengan 
 | **Save Col / Load Col** | Simpan atau muat ulang susunan scene secara manual (otomatis juga tersimpan aman ke penyimpanan). |
 
 #### Floating Studio Hub (Tombol Melayang di Dalam Game)
-Saat Anda keluar dari Panggung Studio dan membuka game, pil kecil **`● LIVE`** / **`● HUB`** muncul di layar:
+Saat Anda keluar dari Siaran dan membuka game, pil kecil **`● LIVE`** / **`● HUB`** muncul di layar:
 * **`REC`** — Mulai/stop rekam tanpa keluar dari game.
 * **`MIC`** — Cepat mute/unmute mikrofon.
 * **`CAM`** — Atur posisi kamera facecam langsung di atas game: geser (drag), tarik sudut **`◢`** atau pilih **`S`/`M`/`L`** untuk ukuran, **`FRONT`/`BACK`** ganti kamera, **`↻ 90°`** putar, **`⇄ H` / `⇅ V`** mirror, lalu **`✓ DONE`** untuk mengunci.
 * **`LAYOUT`** — Ganti tata letak 1-tap: **`SPLIT 2`** (Atas Kamera + Tengah Game Penuh + Bawah Ruang Chat TikTok) → **`3-SLOT`** → **`GAME+PiP`** → **`FULL CAM`**.
 * **`SCENE`** — Ganti scene langsung dari dalam game.
-* **`STUDIO`** — Kembali ke aplikasi Panggung Studio.
+* **`STUDIO`** — Kembali ke aplikasi Siaran.
 
 ---
 
@@ -234,12 +234,12 @@ Saat Anda keluar dari Panggung Studio dan membuka game, pil kecil **`● LIVE`**
 * **Izin**: Kamera, Mikrofon, MediaProjection (Tangkapan Layar), Notifikasi, dan `SYSTEM_ALERT_WINDOW` (Floating Studio Hub).
 
 ```text
-panggung-studio/
+siaran/
 ├── app/                    # Aplikasi Android (UI Jetpack Compose, Capture, Service, JNI)
-├── crates/panggung-core/   # Core Rust native (libobs FFI, JNI, TLS 1.3 obs-websocket v5 & Web Remote)
+├── crates/siaran-core/   # Core Rust native (libobs FFI, JNI, TLS 1.3 obs-websocket v5 & Web Remote)
 ├── native/
 │   ├── libobs-gles/        # Backend grafis OpenGL ES 3.2
-│   └── android-plugins/    # Encoder MediaCodec, panggung_srt_output, source Android & 3P shader pack
+│   └── android-plugins/    # Encoder MediaCodec, siaran_srt_output, source Android & 3P shader pack
 ├── plugin-sdk/             # SDK plugin OBS pihak ketiga untuk Android
 ├── tools/                  # Skrip cross-compile (FFmpeg, x264, x265, libaom, libsrt, libobs)
 ├── tests/                  # Suite test otomatis ADB + WebSocket (E2E, chaos/security, UI tap, SSIM, soak)
@@ -251,17 +251,17 @@ panggung-studio/
 
 ## Pertanyaan Umum (FAQ)
 
-### Apakah Panggung Studio adalah aplikasi gratis open-source seperti OBS untuk Android?
-Ya. Panggung Studio berlisensi **GPL-2.0-or-later** dan menjalankan engine **libobs 33.0.3** asli secara native di Android (`arm64-v8a`) — lengkap dengan multi-scene, komposisi layer, encoder hardware MediaCodec, filter audio/video, dan `obs-websocket v5` tanpa PC dan tanpa biaya langganan.
+### Apakah Siaran adalah aplikasi gratis open-source seperti OBS untuk Android?
+Ya. Siaran berlisensi **GPL-2.0-or-later** dan menjalankan engine **libobs 33.0.3** asli secara native di Android (`arm64-v8a`) — lengkap dengan multi-scene, komposisi layer, encoder hardware MediaCodec, filter audio/video, dan `obs-websocket v5` tanpa PC dan tanpa biaya langganan.
 
 ### Bisa dipakai live streaming game di TikTok Portrait 9:16 pakai facecam?
 Bisa. Ubah canvas ke **`Vertical 720p`** (`720×1280`) atau **`1080×1920`**, tambahkan **`+ Cam Front`** / **`+ Cam Back`** dan **`+ Screen`**, tap **`GO LIVE`**, lalu dari dalam game tap **Floating Studio Hub → `LAYOUT`** untuk berpindah cepat antara **`SPLIT 2`** (Atas Kamera + Tengah Game Fit Full-Width + Bawah Ruang Chat TikTok), **`3-SLOT`**, **`GAME+PiP`**, dan **`FULL CAM`** tanpa gepeng.
 
 ### Apakah kamera tetap nyala saat masuk ke dalam game di Android 14–17?
-Ya. Panggung Studio menggabungkan Foreground Service `CAMERA | MICROPHONE | MEDIA_PROJECTION` (`FGS=224`) sehingga Android 14–17 tidak memutus kamera depan/belakang saat Anda bermain game layar penuh seperti Mobile Legends.
+Ya. Siaran menggabungkan Foreground Service `CAMERA | MICROPHONE | MEDIA_PROJECTION` (`FGS=224`) sehingga Android 14–17 tidak memutus kamera depan/belakang saat Anda bermain game layar penuh seperti Mobile Legends.
 
 ### Protokol streaming dan encoder apa saja yang didukung?
-RTMP, RTMPS (dengan verifikasi Root CA Android 14–17), Multistream RTMP, SRT terenkripsi (`libsrt` via `panggung_srt_output`), UDP MPEG-TS, HLS, DASH, RTSP, dan NDI® (BYOR). Encoder video mencakup hardware **MediaCodec** (`H.264`, `HEVC`, `HEVC 10-bit HDR PQ/HLG`, `AV1`, `VP9`) serta software (`x264`, `x265 3.6`, `libaom 3.10.0`).
+RTMP, RTMPS (dengan verifikasi Root CA Android 14–17), Multistream RTMP, SRT terenkripsi (`libsrt` via `siaran_srt_output`), UDP MPEG-TS, HLS, DASH, RTSP, dan NDI® (BYOR). Encoder video mencakup hardware **MediaCodec** (`H.264`, `HEVC`, `HEVC 10-bit HDR PQ/HLG`, `AV1`, `VP9`) serta software (`x264`, `x265 3.6`, `libaom 3.10.0`).
 
 ## Dokumentasi & Lisensi
 
@@ -271,3 +271,5 @@ RTMP, RTMPS (dengan verifikasi Root CA Android 14–17), Multistream RTMP, SRT t
 * [Indeks AI / LLM (`llms.txt`)](llms.txt)
 
 Dirilis di bawah lisensi **GPL-2.0-or-later** (mengikuti lisensi upstream `libobs` / OBS Studio).
+
+Siaran berbasis [Panggung Studio](https://github.com/a-clowndev/panggung-studio) oleh a-clowndev.

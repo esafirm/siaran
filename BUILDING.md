@@ -1,6 +1,6 @@
-# Building & Testing Panggung Studio / Panduan Build & Test
+# Building & Testing Siaran / Panduan Build & Test
 
-> **English** & **Bahasa Indonesia** quick reference for compiling native dependencies, `libobs`, Rust `panggung-core`, and the Android APK (`arm64-v8a`).
+> **English** & **Bahasa Indonesia** quick reference for compiling native dependencies, `libobs`, Rust `siaran-core`, and the Android APK (`arm64-v8a`).
 
 ---
 
@@ -33,11 +33,11 @@
 
 ---
 
-## 3. Build Rust Core (`libpanggung.so`)
+## 3. Build Rust Core (`libsiaran.so`)
 
 ```sh
-cargo build --release --target aarch64-linux-android -p panggung-core
-cp target/aarch64-linux-android/release/libpanggung.so app/src/main/jniLibs/arm64-v8a/
+cargo build --release --target aarch64-linux-android -p siaran-core
+cp target/aarch64-linux-android/release/libsiaran.so app/src/main/jniLibs/arm64-v8a/
 ```
 
 ---
@@ -59,9 +59,9 @@ adb install --no-streaming -r app/build/outputs/apk/release/app-release.apk
 
 > **Tip (Wireless ADB)**: If streamed install stalls over Wi-Fi, push and install directly:
 > ```sh
-> adb push app/build/outputs/apk/release/app-release.apk /data/local/tmp/panggung.apk
-> adb shell pm install -r /data/local/tmp/panggung.apk
-> adb shell rm -f /data/local/tmp/panggung.apk
+> adb push app/build/outputs/apk/release/app-release.apk /data/local/tmp/siaran.apk
+> adb shell pm install -r /data/local/tmp/siaran.apk
+> adb shell rm -f /data/local/tmp/siaran.apk
 > ```
 
 ---
@@ -83,7 +83,7 @@ python3 tests/stress_test_all.py
 
 ### Optional: Verify Hardware Encoding & Background Camera via Logcat
 ```sh
-adb logcat -d -s PanggungService:I Camera2Capture:I ScreenCapture:I
+adb logcat -d -s SiaranService:I Camera2Capture:I ScreenCapture:I
 ```
 Look for:
 * `Screen + Internal Audio started cleanly (FGS=224)` (confirms `CAMERA | MICROPHONE | MEDIA_PROJECTION` active simultaneously)

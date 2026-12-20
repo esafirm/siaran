@@ -7,15 +7,15 @@ plugins {
 }
 
 android {
-    namespace = "io.panggung.obs"
+    namespace = "nolambda.stream.siaran"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.panggung.obs"
+        applicationId = "nolambda.stream.siaran"
         minSdk = 29
         targetSdk = 35
-        versionCode = (project.findProperty("PANGGUNG_VERSION_CODE") as String?)?.toIntOrNull() ?: 20099
-        versionName = (project.findProperty("PANGGUNG_VERSION_NAME") as String?) ?: "0.2.0"
+        versionCode = (project.findProperty("SIARAN_VERSION_CODE") as String?)?.toIntOrNull() ?: 20099
+        versionName = (project.findProperty("SIARAN_VERSION_NAME") as String?) ?: "0.2.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

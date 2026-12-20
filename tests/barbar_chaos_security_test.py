@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Panggung Studio v0.2.0 — BARBAR 12-Stage Chaos, Security, Fuzz, A/V Sync & Binary Audit Gauntlet.
+Siaran v0.2.0 — BARBAR 12-Stage Chaos, Security, Fuzz, A/V Sync & Binary Audit Gauntlet.
 Runs on real Android hardware (SM-S721B) over ADB + LAN TLS 1.3 + obs-websocket v5 + live SRT.
 
 Stages:
@@ -171,7 +171,7 @@ async def ws_req(ws, rtype, rdata=None, timeout=15.0):
 
 
 def get_pss_mb():
-    out = adb("shell", "dumpsys meminfo io.panggung.obs | grep 'TOTAL PSS:'").stdout
+    out = adb("shell", "dumpsys meminfo nolambda.stream.siaran | grep 'TOTAL PSS:'").stdout
     m = re.search(r"TOTAL PSS:\s+(\d+)", out)
     return round(int(m.group(1)) / 1024.0, 1) if m else 0.0
 
@@ -249,7 +249,7 @@ async def stage_b01_apk_binary_audit():
 
 
 async def run_gauntlet():
-    print("=== PANGGUNG STUDIO v0.2.0 — BARBAR 12-STAGE CHAOS & SECURITY GAUNTLET ===", flush=True)
+    print("=== SIARAN STUDIO v0.2.0 — BARBAR 12-STAGE CHAOS & SECURITY GAUNTLET ===", flush=True)
     dev_ip = get_device_lan_ip()
     host_ip = get_host_lan_ip(dev_ip)
     assert dev_ip, "Could not detect device wlan0 IP"
@@ -260,13 +260,13 @@ async def run_gauntlet():
 
     # Fresh app launch
     adb("logcat", "-c")
-    adb("shell", "pm", "clear", "io.panggung.obs")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.CAMERA")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.RECORD_AUDIO")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.POST_NOTIFICATIONS")
+    adb("shell", "pm", "clear", "nolambda.stream.siaran")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.CAMERA")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.RECORD_AUDIO")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.POST_NOTIFICATIONS")
     adb("forward", "tcp:4455", "tcp:4455")
     adb("forward", "tcp:8080", "tcp:8080")
-    adb("shell", "am", "start", "-n", "io.panggung.obs/.MainActivity")
+    adb("shell", "am", "start", "-n", "nolambda.stream.siaran/.MainActivity")
     await asyncio.sleep(4.0)
 
     token1, _ = open_qr_and_read_token(enable_if_off=True, tap_rotate=False)
@@ -389,7 +389,7 @@ async def run_gauntlet():
     evil_paths = [
         "/tmp/pwn.mp4",
         "/data/local/tmp/barbar_sym_escape.mp4",
-        "/sdcard/Android/data/io.panggung.obs/files/Movies/../../../../../../data/local/tmp/pwn.mp4",
+        "/sdcard/Android/data/nolambda.stream.siaran/files/Movies/../../../../../../data/local/tmp/pwn.mp4",
         "/etc/passwd",
     ]
     all_blocked = True
@@ -565,9 +565,9 @@ async def run_gauntlet():
 
     # B09: In-Place APK Upgrade (`adb install -r`) + Force-Stop Persistence
     inst = adb("install", "-r", APK_PATH, timeout=60)
-    adb("shell", "am", "force-stop", "io.panggung.obs")
+    adb("shell", "am", "force-stop", "nolambda.stream.siaran")
     await asyncio.sleep(1.0)
-    adb("shell", "am", "start", "-n", "io.panggung.obs/.MainActivity")
+    adb("shell", "am", "start", "-n", "nolambda.stream.siaran/.MainActivity")
     await asyncio.sleep(4.0)
     token3, _ = open_qr_and_read_token(enable_if_off=True, tap_rotate=False)
     fp_after, tls_proto_after = get_tls_cert_sha256(dev_ip, 8080)
@@ -586,7 +586,7 @@ async def run_gauntlet():
     for i in range(3):
         adb("shell", "input", "keyevent", "4")
         await asyncio.sleep(2.5)
-        adb("shell", "am", "start", "-n", "io.panggung.obs/.MainActivity")
+        adb("shell", "am", "start", "-n", "nolambda.stream.siaran/.MainActivity")
         await asyncio.sleep(3.5)
         xml_b = dump_ui_xml()
         if "Crash Recovery" in xml_b or "STUDIO v0.2.0" not in xml_b:
@@ -620,7 +620,7 @@ async def run_gauntlet():
     for label, secret in [("SRT_PASS", SRT_PASS), ("TOKEN1", token1), ("TOKEN2", token2)]:
         if secret and secret in lc:
             leaks.append(label)
-    crashes = [k for k in ["FATAL EXCEPTION", "Fatal signal 11", "Fatal signal 6", "FT_Done_Face", "ANR in io.panggung.obs"] if k in lc]
+    crashes = [k for k in ["FATAL EXCEPTION", "Fatal signal 11", "Fatal signal 6", "FT_Done_Face", "ANR in nolambda.stream.siaran"] if k in lc]
     record(
         "B12: Global Zero Credential Leak & Zero Crash/ANR Logcat Audit",
         len(leaks) == 0 and len(crashes) == 0,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Comprehensive E2E test suite for Panggung Studio (io.panggung.obs) on real Android device via ADB + obs-websocket v5.
+Comprehensive E2E test suite for Siaran (nolambda.stream.siaran) on real Android device via ADB + obs-websocket v5.
 Tests:
   1. obs-websocket v5 handshake (Hello -> Identify -> Identified)
   2. GetVersion, GetStats
@@ -31,7 +31,7 @@ except ImportError:
 
 
 WS_URL = "ws://127.0.0.1:4455"
-AUTH_TOKEN = os.environ.get("PANGGUNG_TOKEN", "")
+AUTH_TOKEN = os.environ.get("SIARAN_TOKEN", "")
 REQ_ID = 0
 
 
@@ -64,11 +64,11 @@ async def ws_req(ws, request_type, request_data=None):
 def probe_remote_mp4(device_path, label):
     if not device_path:
         return False, "empty path"
-    local = f"/tmp/panggung_e2e_{label}.mp4"
+    local = f"/tmp/siaran_e2e_{label}.mp4"
     # Try direct adb pull first (works on signed release APKs for external app Movies dir), fallback to run-as
     p = subprocess.run(["adb", "pull", device_path, local], capture_output=True)
     if p.returncode != 0 or not os.path.exists(local) or os.path.getsize(local) < 1024:
-        res = subprocess.run(["adb", "exec-out", f"run-as io.panggung.obs cat '{device_path}'"], capture_output=True)
+        res = subprocess.run(["adb", "exec-out", f"run-as nolambda.stream.siaran cat '{device_path}'"], capture_output=True)
         if res.returncode != 0 or len(res.stdout) < 1024:
             return False, f"pull failed len={len(res.stdout)}"
         with open(local, "wb") as f:
@@ -101,7 +101,7 @@ async def run_all():
         auth_obj = hello.get("d", {}).get("authentication", {})
         record("WS Hello (op=0 + SHA-256 auth challenge)", hello.get("op") == 0 and "challenge" in auth_obj and "salt" in auth_obj, f"v={hello.get('d', {}).get('obsWebSocketVersion')}")
         if not AUTH_TOKEN:
-            raise RuntimeError("Set PANGGUNG_TOKEN=<16-char session token from Remote Control dialog> before running E2E")
+            raise RuntimeError("Set SIARAN_TOKEN=<16-char session token from Remote Control dialog> before running E2E")
         auth_str = compute_obs_ws_auth(AUTH_TOKEN, auth_obj["salt"], auth_obj["challenge"])
         await ws.send(json.dumps({"op": 1, "d": {"rpcVersion": 1, "authentication": auth_str}}))
         ident = json.loads(await asyncio.wait_for(ws.recv(), timeout=5))
@@ -239,29 +239,29 @@ async def run_all():
         req_auth = urllib.request.Request("http://127.0.0.1:8080/", headers={"Authorization": f"Bearer {AUTH_TOKEN}"})
         with urllib.request.urlopen(req_auth, timeout=5) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
-            record("Built-in Web Remote UI (:8080 401 unauth / 200 Bearer)", unauth_401 and resp.status == 200 and "Panggung Web Remote" in html, f"bytes={len(html)}")
+            record("Built-in Web Remote UI (:8080 401 unauth / 200 Bearer)", unauth_401 and resp.status == 200 and "Siaran Web Remote" in html, f"bytes={len(html)}")
 
         # Native 3P Plugin Pack E2E (all 9 filters + Gradient source)
         for fid in [
-            "panggung_composite_blur",
-            "panggung_retro_effects",
-            "panggung_stroke_glow_shadow",
-            "panggung_3d_effect",
-            "panggung_ml_background",
-            "panggung_freeze_filter",
-            "panggung_move_filter",
-            "panggung_shaderfilter",
+            "siaran_composite_blur",
+            "siaran_retro_effects",
+            "siaran_stroke_glow_shadow",
+            "siaran_3d_effect",
+            "siaran_ml_background",
+            "siaran_freeze_filter",
+            "siaran_move_filter",
+            "siaran_shaderfilter",
         ]:
             ok_a, _, _ = await ws_req(ws, "CreateSourceFilter", {"sourceName": "Background", "filterName": f"E2E_{fid}", "filterKind": fid})
             ok_r, _, _ = await ws_req(ws, "RemoveSourceFilter", {"sourceName": "Background", "filterName": f"E2E_{fid}"})
             record(f"3P Video Filter ({fid})", ok_a and ok_r)
 
-        ok_dsp1, _, _ = await ws_req(ws, "CreateSourceFilter", {"sourceName": "Microphone", "filterName": "E2E_DSP", "filterKind": "panggung_dsp_pack"})
+        ok_dsp1, _, _ = await ws_req(ws, "CreateSourceFilter", {"sourceName": "Microphone", "filterName": "E2E_DSP", "filterKind": "siaran_dsp_pack"})
         ok_dsp2, _, _ = await ws_req(ws, "RemoveSourceFilter", {"sourceName": "Microphone", "filterName": "E2E_DSP"})
         record("3P Audio DSP Pack (Reverb/De-Esser)", ok_dsp1 and ok_dsp2)
 
-        ok_grad, _, _ = await ws_req(ws, "CreateInput", {"inputKind": "panggung_gradient_source", "inputName": "E2E Gradient", "inputSettings": {"width": 640, "height": 360}})
-        record("3P Gradient Source (panggung_gradient_source)", ok_grad)
+        ok_grad, _, _ = await ws_req(ws, "CreateInput", {"inputKind": "siaran_gradient_source", "inputName": "E2E Gradient", "inputSettings": {"width": 640, "height": 360}})
+        record("3P Gradient Source (siaran_gradient_source)", ok_grad)
 
         # Dual Canvas (Multi-Canvas obs_view_t 720x1280 vertical) E2E
         ok_dc1, _, _ = await ws_req(ws, "ToggleDualCanvas", {"enabled": True})
@@ -271,21 +271,21 @@ async def run_all():
 
         # Remaining 13 native 3P/AndroidPlus plugins E2E
         for kind in [
-            "panggung_waveform_source",
-            "panggung_text_android",
-            "panggung_uvc_source",
-            "panggung_now_playing",
-            "panggung_device_stats",
-            "panggung_input_overlay",
-            "panggung_media_playlist",
-            "panggung_dir_watch_media",
-            "panggung_replay_source",
-            "panggung_downstream_keyer",
+            "siaran_waveform_source",
+            "siaran_text_android",
+            "siaran_uvc_source",
+            "siaran_now_playing",
+            "siaran_device_stats",
+            "siaran_input_overlay",
+            "siaran_media_playlist",
+            "siaran_dir_watch_media",
+            "siaran_replay_source",
+            "siaran_downstream_keyer",
         ]:
             ok_s, _, _ = await ws_req(ws, "CreateInput", {"inputKind": kind, "inputName": f"E2E_{kind}", "inputSettings": {}})
             record(f"Native Source ({kind})", ok_s)
 
-        for fid in ["panggung_auto_framing", "panggung_dynamic_delay"]:
+        for fid in ["siaran_auto_framing", "siaran_dynamic_delay"]:
             ok_a, _, _ = await ws_req(ws, "CreateSourceFilter", {"sourceName": "Background", "filterName": f"E2E_{fid}", "filterKind": fid})
             ok_r, _, _ = await ws_req(ws, "RemoveSourceFilter", {"sourceName": "Background", "filterName": f"E2E_{fid}"})
             record(f"Native Filter ({fid})", ok_a and ok_r)

@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   release-android-arm64:
-    name: Build & Release Panggung Studio (arm64-v8a)
+    name: Build & Release Siaran (arm64-v8a)
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -71,7 +71,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git rev-parse "${{ steps.ver.outputs.tag }}" >/dev/null 2>&1; then
-            git tag -a "${{ steps.ver.outputs.tag }}" -m "Panggung Studio ${{ steps.ver.outputs.tag }}"
+            git tag -a "${{ steps.ver.outputs.tag }}" -m "Siaran ${{ steps.ver.outputs.tag }}"
             git push origin "${{ steps.ver.outputs.tag }}"
           fi
 
@@ -101,7 +101,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: native/deps/install
-          key: panggung-deps-arm64-v2-${{ hashFiles('tools/build-deps*.sh') }}
+          key: siaran-deps-arm64-v2-${{ hashFiles('tools/build-deps*.sh') }}
 
       - name: Build native dependencies (FFmpeg, x264, x265, libaom, libsrt, SpeexDSP)
         if: steps.cache-deps.outputs.cache-hit != 'true'
@@ -114,12 +114,12 @@ jobs:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: ./tools/build-libobs.sh
 
-      - name: Build Rust panggung-core (arm64-v8a)
+      - name: Build Rust siaran-core (arm64-v8a)
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: |
           cargo install cargo-ndk --locked
-          cargo ndk -t arm64-v8a -P 29 -o app/src/main/jniLibs build -p panggung-core --release
+          cargo ndk -t arm64-v8a -P 29 -o app/src/main/jniLibs build -p siaran-core --release
 
       - name: Decode release keystore (if configured)
         id: sign
@@ -147,13 +147,13 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           gradle :app:assembleRelease --no-daemon \
-            -PPANGGUNG_VERSION_NAME="${{ steps.ver.outputs.version_name }}" \
-            -PPANGGUNG_VERSION_CODE="${{ steps.ver.outputs.version_code }}"
+            -PSIARAN_VERSION_NAME="${{ steps.ver.outputs.version_name }}" \
+            -PSIARAN_VERSION_CODE="${{ steps.ver.outputs.version_code }}"
 
       - name: Prepare release artifacts & SHA256SUMS
         run: |
           mkdir -p dist
-          APK_NAME="Panggung-Studio-${{ steps.ver.outputs.tag }}-arm64-v8a-release.apk"
+          APK_NAME="Siaran-Studio-${{ steps.ver.outputs.tag }}-arm64-v8a-release.apk"
           cp app/build/outputs/apk/release/app-release.apk "dist/${APK_NAME}"
           (cd dist && sha256sum "${APK_NAME}" > SHA256SUMS.txt)
           ls -lh dist/
@@ -174,11 +174,11 @@ jobs:
             COMPARE_LINE=""
           fi
           [ -n "$COMMITS" ] || COMMITS="- Release ${TAG}"
-          APK_NAME="Panggung-Studio-${TAG}-arm64-v8a-release.apk"
+          APK_NAME="Siaran-Studio-${TAG}-arm64-v8a-release.apk"
           SHA256_VAL="$(awk '{print $1}' dist/SHA256SUMS.txt)"
 
           {
-            echo "Standalone Live Streaming & Recording Studio for Android 10+ · \`arm64-v8a\` · \`io.panggung.obs\` · \`versionCode ${VCODE}\`"
+            echo "Standalone Live Streaming & Recording Studio for Android 10+ · \`arm64-v8a\` · \`nolambda.stream.siaran\` · \`versionCode ${VCODE}\`"
             echo ""
             if [[ "$TAG" == *-* ]]; then
               echo "> **Pre-release (${TAG})**: Active development build for testing and feedback."
@@ -207,10 +207,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
-          name: Panggung Studio ${{ steps.ver.outputs.tag }}
+          name: Siaran ${{ steps.ver.outputs.tag }}
           body_path: dist/RELEASE_NOTES.md
           prerelease: ${{ github.event.inputs.prerelease == 'true' || contains(steps.ver.outputs.tag, '-') }}
           generate_release_notes: false
           files: |
-            dist/Panggung-Studio-${{ steps.ver.outputs.tag }}-arm64-v8a-release.apk
+            dist/Siaran-Studio-${{ steps.ver.outputs.tag }}-arm64-v8a-release.apk
             dist/SHA256SUMS.txt

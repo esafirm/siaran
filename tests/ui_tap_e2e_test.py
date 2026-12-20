@@ -92,21 +92,21 @@ def check_no_neon_green_line(png_path):
         return True, f"skip PIL: {e}"
 
 def main():
-    print("=== PANGGUNG STUDIO v0.2.0 REAL-DEVICE FULL UI TAP E2E ===", flush=True)
+    print("=== SIARAN STUDIO v0.2.0 REAL-DEVICE FULL UI TAP E2E ===", flush=True)
     adb("logcat", "-c")
-    adb("shell", "pm", "clear", "io.panggung.obs")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.CAMERA")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.RECORD_AUDIO")
-    adb("shell", "pm", "grant", "io.panggung.obs", "android.permission.POST_NOTIFICATIONS")
-    adb("shell", "am", "start", "-n", "io.panggung.obs/.MainActivity")
+    adb("shell", "pm", "clear", "nolambda.stream.siaran")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.CAMERA")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.RECORD_AUDIO")
+    adb("shell", "pm", "grant", "nolambda.stream.siaran", "android.permission.POST_NOTIFICATIONS")
+    adb("shell", "am", "start", "-n", "nolambda.stream.siaran/.MainActivity")
     time.sleep(4.0)
 
     # 1. Clean branding check on startup screen
     root = dump_ui()
-    has_panggung = find_node(root, text="PANGGUNG") is not None
+    has_siaran = find_node(root, text="SIARAN") is not None
     has_studio_ver = find_node(root, text="STUDIO v0.2.0") is not None
     has_obs = find_node(root, contains="OBS") is not None
-    record("Startup Branding (PANGGUNG + STUDIO v0.2.0, zero OBS)", has_panggung and has_studio_ver and not has_obs)
+    record("Startup Branding (SIARAN + STUDIO v0.2.0, zero OBS)", has_siaran and has_studio_ver and not has_obs)
 
     # 2. Camera Back -> Front (1-tap!) -> Back (1-tap!) + Green Line Pixel Audit
     adb("logcat", "-c")
@@ -206,7 +206,7 @@ def main():
 
     # 10. Crash / ANR check in logcat
     crash_log = adb("logcat", "-d").stdout
-    has_fatal = any(k in crash_log for k in ["FATAL EXCEPTION", "Fatal signal 11", "Fatal signal 6", "ANR in io.panggung.obs"])
+    has_fatal = any(k in crash_log for k in ["FATAL EXCEPTION", "Fatal signal 11", "Fatal signal 6", "ANR in nolambda.stream.siaran"])
     record("Zero Fatal Exceptions / Crashes / ANRs Across All UI Flows", not has_fatal)
 
     passed = sum(1 for _, ok, _ in results if ok)

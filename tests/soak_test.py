@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Soak & Thermal Stability Test Harness (QA-06) for Panggung Studio on real Android hardware.
+Soak & Thermal Stability Test Harness (QA-06) for Siaran on real Android hardware.
 Polls GetStats via authenticated obs-websocket v5 (SHA-256) + battery temperature + TOTAL PSS memory + logcat crash/ANR audit.
 Enforces hard pass/fail assertions on FPS, PSS growth (including peak PSS), ANRs, and native crashes.
 """
@@ -31,7 +31,7 @@ def get_battery_temp() -> float:
 
 def get_pss_mb() -> float:
     """Reads actual Android TOTAL PSS (Proportional Set Size) in MB; fails loudly if parsing fails."""
-    out = subprocess.run(["adb", "shell", "dumpsys", "meminfo", "io.panggung.obs"], capture_output=True, text=True, errors="replace").stdout
+    out = subprocess.run(["adb", "shell", "dumpsys", "meminfo", "nolambda.stream.siaran"], capture_output=True, text=True, errors="replace").stdout
     m = re.search(r"TOTAL PSS:\s+(\d+)", out)
     if not m:
         raise RuntimeError(f"Failed to parse TOTAL PSS from dumpsys meminfo (app not running?): {out[:200]}")
@@ -40,7 +40,7 @@ def get_pss_mb() -> float:
 
 async def soak(duration_sec: int, token: str, min_fps_threshold: float, max_pss_growth_mb: float):
     if not token:
-        raise RuntimeError("Pass --token or set PANGGUNG_TOKEN=<16-char session token>")
+        raise RuntimeError("Pass --token or set SIARAN_TOKEN=<16-char session token>")
     subprocess.run(["adb", "forward", "tcp:4455", "tcp:4455"], check=True)
     subprocess.run(["adb", "logcat", "-c"], check=True)
     pss_start = get_pss_mb()
@@ -78,7 +78,7 @@ async def soak(duration_sec: int, token: str, min_fps_threshold: float, max_pss_
     pss_growth = pss_end - pss_start
     peak_growth = max_pss - pss_start
     logs = subprocess.check_output(["adb", "logcat", "-d"], text=True, errors="replace")
-    crashes = [l for l in logs.splitlines() if any(k in l for k in ["FATAL EXCEPTION", "SIGSEGV", "SIGABRT", "ANR in io.panggung.obs"])]
+    crashes = [l for l in logs.splitlines() if any(k in l for k in ["FATAL EXCEPTION", "SIGSEGV", "SIGABRT", "ANR in nolambda.stream.siaran"])]
 
     print(
         f"SOAK SUMMARY: samples={samples} min_fps={min_fps:.1f} "
@@ -96,7 +96,7 @@ async def soak(duration_sec: int, token: str, min_fps_threshold: float, max_pss_
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--seconds", type=int, default=30)
-    p.add_argument("--token", type=str, default=os.environ.get("PANGGUNG_TOKEN", ""))
+    p.add_argument("--token", type=str, default=os.environ.get("SIARAN_TOKEN", ""))
     p.add_argument("--min-fps", type=float, default=20.0)
     p.add_argument("--max-pss-growth-mb", type=float, default=100.0)
     args = p.parse_args()

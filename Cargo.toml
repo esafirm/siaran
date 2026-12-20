@@ -3,7 +3,7 @@ resolver = "2"
 members = [
     "crates/obs-sys",
     "crates/obs",
-    "crates/panggung-core",
+    "crates/siaran-core",
 ]
 
 [workspace.package]

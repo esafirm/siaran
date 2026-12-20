@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Golden Render SSIM Verification (QA-02): captures live Panggung Studio preview via ADB screencap,
+Golden Render SSIM Verification (QA-02): captures live Siaran preview via ADB screencap,
 crops strictly to the preview canvas region (preventing bright UI chrome from masking a black preview),
 verifies non-black luminance via ffmpeg signalstats, and computes real SSIM against a golden reference.
 """
@@ -9,12 +9,12 @@ import re
 import subprocess
 import sys
 
-GOLDEN_REF = os.environ.get("PANGGUNG_GOLDEN_REF", "/tmp/panggung_golden_ref_crop.png")
-CAPTURE_RAW = "/tmp/panggung_golden_raw.png"
-CAPTURE_CROP = "/tmp/panggung_golden_crop.png"
-# Default crop targets the preview canvas area (override via PANGGUNG_CROP=w:h:x:y)
-PREVIEW_CROP = os.environ.get("PANGGUNG_CROP", "iw*0.60:ih*0.42:iw*0.20:ih*0.06")
-MIN_SSIM = float(os.environ.get("PANGGUNG_MIN_SSIM", "0.85"))
+GOLDEN_REF = os.environ.get("SIARAN_GOLDEN_REF", "/tmp/siaran_golden_ref_crop.png")
+CAPTURE_RAW = "/tmp/siaran_golden_raw.png"
+CAPTURE_CROP = "/tmp/siaran_golden_crop.png"
+# Default crop targets the preview canvas area (override via SIARAN_CROP=w:h:x:y)
+PREVIEW_CROP = os.environ.get("SIARAN_CROP", "iw*0.60:ih*0.42:iw*0.20:ih*0.06")
+MIN_SSIM = float(os.environ.get("SIARAN_MIN_SSIM", "0.85"))
 
 
 def run():

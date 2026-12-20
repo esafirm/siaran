@@ -40,7 +40,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: native/deps/install
-          key: panggung-deps-arm64-v2-${{ hashFiles('tools/build-deps*.sh') }}
+          key: siaran-deps-arm64-v2-${{ hashFiles('tools/build-deps*.sh') }}
 
       - name: Build native deps (if cache miss)
         if: steps.cache-deps.outputs.cache-hit != 'true'
@@ -53,12 +53,12 @@ jobs:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: ./tools/build-libobs.sh
 
-      - name: Build Rust panggung-core (arm64-v8a)
+      - name: Build Rust siaran-core (arm64-v8a)
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: |
           cargo install cargo-ndk --locked
-          cargo ndk -t arm64-v8a -P 29 -o app/src/main/jniLibs build -p panggung-core --release
+          cargo ndk -t arm64-v8a -P 29 -o app/src/main/jniLibs build -p siaran-core --release
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -70,5 +70,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: panggung-studio-arm64-debug
+          name: siaran-arm64-debug
           path: app/build/outputs/apk/debug/app-debug.apk

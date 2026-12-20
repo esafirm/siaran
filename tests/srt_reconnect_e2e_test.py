@@ -20,10 +20,10 @@ import time
 import xml.etree.ElementTree as ET
 import websockets
 
-WS_URL = os.environ.get("PANGGUNG_WS_URL", "ws://127.0.0.1:4455")
-AUTH_TOKEN = os.environ.get("PANGGUNG_TOKEN", "").strip()
-DEVICE_IP = os.environ.get("PANGGUNG_DEVICE_IP", "").strip()
-SECRET_PASSPHRASE = "PanggungAuditSecretPassphrase9876"
+WS_URL = os.environ.get("SIARAN_WS_URL", "ws://127.0.0.1:4455")
+AUTH_TOKEN = os.environ.get("SIARAN_TOKEN", "").strip()
+DEVICE_IP = os.environ.get("SIARAN_DEVICE_IP", "").strip()
+SECRET_PASSPHRASE = "SiaranAuditSecretPassphrase9876"
 
 
 def adb(*args):
@@ -38,7 +38,7 @@ def detect_device_ip():
         line = line.strip()
         if line.startswith("inet "):
             return line.split()[1].split("/")[0]
-    raise RuntimeError("Could not detect device wlan0 IP; set PANGGUNG_DEVICE_IP")
+    raise RuntimeError("Could not detect device wlan0 IP; set SIARAN_DEVICE_IP")
 
 
 def tap_text(txt, s=1.0):
@@ -55,7 +55,7 @@ def tap_text(txt, s=1.0):
 
 async def ws_auth(ws):
     if not AUTH_TOKEN:
-        raise RuntimeError("Set PANGGUNG_TOKEN=<16-char token from Remote Control dialog>")
+        raise RuntimeError("Set SIARAN_TOKEN=<16-char token from Remote Control dialog>")
     hello = json.loads(await ws.recv())
     auth = hello["d"]["authentication"]
     secret = base64.b64encode(hashlib.sha256((AUTH_TOKEN + auth["salt"]).encode()).digest()).decode()
@@ -178,10 +178,10 @@ async def run_device_tests():
         print("  [PASS] SRT Codec Gate: BOTH AV1 and VP9 cleanly rejected")
 
         # 2. Real Encrypted H.264 SRT + Full Frame Decode
-        await run_srt_codec_test(ws, dev_ip, "android_mediacodec_h264", "h264", 19999, "/tmp/panggung_srt_h264_rx.ts")
+        await run_srt_codec_test(ws, dev_ip, "android_mediacodec_h264", "h264", 19999, "/tmp/siaran_srt_h264_rx.ts")
 
         # 3. Real Encrypted HEVC (H.265) SRT + Full Frame Decode
-        await run_srt_codec_test(ws, dev_ip, "android_mediacodec_hevc", "hevc", 19996, "/tmp/panggung_srt_hevc_rx.ts")
+        await run_srt_codec_test(ws, dev_ip, "android_mediacodec_hevc", "hevc", 19996, "/tmp/siaran_srt_hevc_rx.ts")
 
         # Restore H.264
         await req(ws, "SetVideoEncoder", {"encoderId": "android_mediacodec_h264"})
@@ -218,13 +218,13 @@ async def run_device_tests():
     print("  [PASS] RTMPS TLS Verification: invalid hostname rejected (Cert verify failed: 4) + valid CA chain passed!")
 
     assert SECRET_PASSPHRASE not in logs, "SECURITY FAIL: SRT passphrase leaked into logcat!"
-    crashes = [l for l in logs.splitlines() if any(k in l for k in ["FATAL EXCEPTION", "SIGSEGV", "SIGABRT", "ANR in io.panggung.obs"])]
+    crashes = [l for l in logs.splitlines() if any(k in l for k in ["FATAL EXCEPTION", "SIGSEGV", "SIGABRT", "ANR in nolambda.stream.siaran"])]
     assert not crashes, f"Crashes detected: {crashes[:5]}"
     print("  [PASS] Zero Passphrase Leak in logcat (incl. FFmpeg av_log error path) & Zero Crashes/ANRs")
 
 
 if __name__ == "__main__":
-    print("=== PANGGUNG STUDIO v0.2.0 HARDENED SRT / HEVC / VP9 / RTMPS / UI-STOP E2E ===")
+    print("=== SIARAN STUDIO v0.2.0 HARDENED SRT / HEVC / VP9 / RTMPS / UI-STOP E2E ===")
     test_version_code_monotonicity()
     asyncio.run(run_device_tests())
     print("=== ALL HARDENED E2E TESTS PASSED ===")
