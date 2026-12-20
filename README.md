@@ -24,7 +24,7 @@
     <a href="README.md"><b>English</b></a> &nbsp;•&nbsp;
     <a href="README_ID.md"><b>Bahasa Indonesia</b></a> &nbsp;•&nbsp;
     <a href="#user-guide"><b>Guide</b></a> &nbsp;•&nbsp;
-    <a href="../../releases"><b>Download APK</b></a> &nbsp;•&nbsp;
+    <a href="https://github.com/a-clowndev/panggung-studio/releases"><b>Download APK</b></a> &nbsp;•&nbsp;
     <a href="CHANGELOG.md"><b>Changelog</b></a> &nbsp;•&nbsp;
     <a href="BUILDING.md"><b>Build Guide</b></a>
   </p>

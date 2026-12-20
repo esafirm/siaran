@@ -2,8 +2,8 @@ Categories:
   - Multimedia
 License: GPL-2.0-or-later
 AuthorName: Panggung Studio Contributors
-SourceCode: https://github.com/panggung-studio/panggung-studio
-IssueTracker: https://github.com/panggung-studio/panggung-studio/issues
+SourceCode: https://github.com/a-clowndev/panggung-studio
+IssueTracker: https://github.com/a-clowndev/panggung-studio/issues
 
 AutoName: Panggung Studio
 Summary: Standalone mobile broadcast & recording studio powered by libobs
@@ -15,7 +15,7 @@ Description: |-
   Web Remote UI, embedded Lua scripting (obslua), and sideloadable .pgplugin support.
 
 RepoType: git
-Repo: https://github.com/panggung-studio/panggung-studio.git
+Repo: https://github.com/a-clowndev/panggung-studio.git
 
 Builds:
   - versionName: 1.0.0
